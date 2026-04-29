@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clemson Athletics Golf League</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">CA</div>
+          <div>
+            <p>Clemson Athletics</p>
+            <strong>Golf League</strong>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-button" data-view="submit-score" type="button">
+            <span class="nav-icon score-icon" aria-hidden="true"></span>
+            <span>Submit Score</span>
+          </button>
+          <button class="nav-button is-active" data-view="dashboard" type="button">
+            <span class="nav-icon dashboard-icon" aria-hidden="true"></span>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-button" data-view="leaderboard" type="button">
+            <span class="nav-icon standings-icon" aria-hidden="true"></span>
+            <span>Leaderboard</span>
+          </button>
+          <button class="nav-button" data-view="scores" type="button">
+            <span class="nav-icon score-icon" aria-hidden="true"></span>
+            <span>Scores</span>
+          </button>
+          <button class="nav-button" data-view="standings" type="button">
+            <span class="nav-icon standings-icon" aria-hidden="true"></span>
+            <span>Standings</span>
+          </button>
+          <button class="nav-button" data-view="players" type="button">
+            <span class="nav-icon roster-icon" aria-hidden="true"></span>
+            <span>Roster</span>
+          </button>
+          <button class="nav-button admin-only" data-view="audit" type="button">
+            <span class="nav-icon data-icon" aria-hidden="true"></span>
+            <span>Audit</span>
+          </button>
+          <button class="nav-button" data-view="tee-times" type="button">
+            <span class="nav-icon tee-icon" aria-hidden="true"></span>
+            <span>Tee Times</span>
+          </button>
+          <button class="nav-button" data-view="data" type="button">
+            <span class="nav-icon data-icon" aria-hidden="true"></span>
+            <span>Data</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">2026 Coca-Cola Cup</p>
+            <h1>Clemson Athletics Golf League</h1>
+          </div>
+          <div class="top-actions">
+            <div class="auth-card" id="authCard">
+              <form class="auth-form" id="signInForm">
+                <label class="sr-only" for="loginEmail">Clemson email</label>
+                <input id="loginEmail" type="email" placeholder="name@clemson.edu" autocomplete="email">
+                <button class="ghost-button" type="submit">Sign In</button>
+              </form>
+              <div class="auth-user" id="authUser" hidden>
+                <div>
+                  <strong id="signedInEmail"></strong>
+                  <span id="signedInRole"></span>
+                </div>
+                <button class="ghost-button" id="signOutButton" type="button">Sign Out</button>
+              </div>
+            </div>
+            <button class="ghost-button admin-only" id="exportQuick" type="button">Export</button>
+            <button class="primary-button" data-view-jump="scores" type="button">Enter Scores</button>
+          </div>
+        </header>
+
+        <section class="view" id="submit-score" aria-label="Submit Score">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Player Entry</p>
+              <h2>Submit Score</h2>
+            </div>
+            <div class="toolbar">
+              <label class="field compact">
+                <span>Round</span>
+                <select id="playerRoundSelect"></select>
+              </label>
+              <label class="field compact">
+                <span>Course</span>
+                <select id="playerCourseSelect"></select>
+              </label>
+            </div>
+          </div>
+          <div class="locked-panel" id="playerLockPanel"></div>
+          <form class="scorecard-panel" id="playerScoreForm">
+            <div class="scorecard-header">
+              <div>
+                <p class="eyebrow">Signed-In Player</p>
+                <h3 id="playerSubmitName"></h3>
+              </div>
+              <div class="scorecard-total">
+                <span>Gross</span>
+                <strong id="playerGrossTotal">0</strong>
+              </div>
+              <div class="scorecard-total">
+                <span>Next Hcp</span>
+                <strong id="playerNextHandicap">0</strong>
+              </div>
+            </div>
+            <div class="scorecard-grid" id="playerScorecardGrid"></div>
+            <label class="field">
+              <span>Note</span>
+              <input id="playerSubmissionNote" placeholder="Optional note for admin review">
+            </label>
+            <div class="form-actions">
+              <button class="primary-button" id="submitScoreButton" type="submit">Submit for Review</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="view is-active" id="dashboard" aria-label="Dashboard">
+          <div class="hero-band">
+            <div>
+              <p class="eyebrow">League Control</p>
+              <h2>Score tracking, standings, tee times, and form trends in one place.</h2>
+            </div>
+            <div class="course-visual" aria-hidden="true">
+              <div class="green"></div>
+              <div class="pin"></div>
+              <div class="bunker bunker-one"></div>
+              <div class="bunker bunker-two"></div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="dashboard-grid">
+            <section class="panel leaderboard-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Cup Race</p>
+                  <h3>Top Standings</h3>
+                </div>
+              </div>
+              <div id="leaderboardChart" class="chart-box"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Momentum</p>
+                  <h3>Round Activity</h3>
+                </div>
+              </div>
+              <div id="roundChart" class="chart-box"></div>
+            </section>
+          </div>
+
+          <div class="dashboard-grid lower-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Signals</p>
+                  <h3>League Insights</h3>
+                </div>
+              </div>
+              <div id="insightList" class="insight-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Schedule</p>
+                  <h3>Next Tee Times</h3>
+                </div>
+              </div>
+              <div id="upcomingTeeTimes" class="tee-preview"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="leaderboard" aria-label="Leaderboard">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Live Results</p>
+              <h2>Leaderboard</h2>
+            </div>
+            <div class="toolbar">
+              <label class="field compact">
+                <span>Round</span>
+                <select id="leaderboardRoundSelect"></select>
+              </label>
+              <label class="field compact">
+                <span>Default View</span>
+                <select id="leaderboardMetricSelect">
+                  <option value="net">Net Scoring</option>
+                  <option value="gross">Gross Scoring</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="leaderboard-focus-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow" id="weeklyLeaderboardKicker">Active Week</p>
+                  <h3 id="weeklyLeaderboardTitle">Weekly Net</h3>
+                </div>
+              </div>
+              <div id="weeklyLeaderboardTable"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Season Race</p>
+                  <h3 id="seasonLeaderboardTitle">Season Net</h3>
+                </div>
+              </div>
+              <div id="seasonLeaderboardTable"></div>
+            </section>
+          </div>
+
+          <div class="leaderboard-pair-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Weekly</p>
+                  <h3>Net Leaderboard</h3>
+                </div>
+              </div>
+              <div id="weeklyNetMini"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Weekly</p>
+                  <h3>Gross Leaderboard</h3>
+                </div>
+              </div>
+              <div id="weeklyGrossMini"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Season</p>
+                  <h3>Net Points</h3>
+                </div>
+              </div>
+              <div id="seasonNetMini"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Season</p>
+                  <h3>Gross Points</h3>
+                </div>
+              </div>
+              <div id="seasonGrossMini"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="scores" aria-label="Scores">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Score Entry</p>
+              <h2>Round Scores</h2>
+            </div>
+            <div class="toolbar">
+              <label class="field compact">
+                <span>Round</span>
+                <select id="roundSelect"></select>
+              </label>
+              <label class="field compact search-field">
+                <span>Player</span>
+                <input id="scoreSearch" type="search" placeholder="Search roster">
+              </label>
+            </div>
+          </div>
+
+          <div class="score-summary" id="scoreSummary"></div>
+          <datalist id="teamOptions"></datalist>
+          <div class="table-frame">
+            <table class="data-table score-table">
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Hcp</th>
+                  <th>Score</th>
+                  <th class="team-column">Team</th>
+                  <th>Net</th>
+                  <th>Rank</th>
+                  <th>Points</th>
+                </tr>
+              </thead>
+              <tbody id="scoreTableBody"></tbody>
+            </table>
+          </div>
+          <div class="form-actions">
+            <button class="ghost-button danger" id="clearRoundButton" type="button">Clear Round</button>
+          </div>
+        </section>
+
+        <section class="view" id="standings" aria-label="Standings">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Coca-Cola Cup</p>
+              <h2>Standings</h2>
+            </div>
+            <label class="field compact search-field">
+              <span>Player</span>
+              <input id="standingsSearch" type="search" placeholder="Search standings">
+            </label>
+          </div>
+          <div class="table-frame">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Points</th>
+                  <th>Rounds</th>
+                  <th>Avg Net</th>
+                  <th>Best Net</th>
+                  <th>Current Hcp</th>
+                  <th>Trend</th>
+                </tr>
+              </thead>
+              <tbody id="standingsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="players" aria-label="Roster">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Roster</p>
+              <h2>Players</h2>
+            </div>
+            <label class="field compact search-field">
+              <span>Player</span>
+              <input id="playerSearch" type="search" placeholder="Search roster">
+            </label>
+          </div>
+
+          <form class="inline-form" id="addPlayerForm">
+            <label class="field">
+              <span>Name</span>
+              <input id="newPlayerName" autocomplete="off" required>
+            </label>
+            <label class="field small-field">
+              <span>Handicap</span>
+              <input id="newPlayerHandicap" type="number" min="0" step="1" value="3" required>
+            </label>
+            <button class="primary-button" type="submit">Add Player</button>
+          </form>
+
+          <div class="table-frame">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Email</th>
+                  <th>Starting Hcp</th>
+                  <th>Rounds</th>
+                  <th>Points</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="playerBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="audit" aria-label="Audit">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Admin Review</p>
+              <h2>Score Audit</h2>
+            </div>
+            <div class="toolbar">
+              <label class="field compact">
+                <span>Status</span>
+                <select id="auditStatusFilter">
+                  <option value="pending">Pending</option>
+                  <option value="all">All</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="locked-panel" id="adminLockPanel"></div>
+          <div class="table-frame">
+            <table class="data-table audit-table">
+              <thead>
+                <tr>
+                  <th>Submitted</th>
+                  <th>Player</th>
+                  <th>Round</th>
+                  <th>Course</th>
+                  <th>Gross</th>
+                  <th>Hcp</th>
+                  <th>Net</th>
+                  <th>Status</th>
+                  <th>Admin Note</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+          </div>
+          <section class="panel audit-log-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">History</p>
+                <h3>Audit Log</h3>
+              </div>
+            </div>
+            <div id="auditLog" class="audit-log"></div>
+          </section>
+        </section>
+
+        <section class="view" id="tee-times" aria-label="Tee Times">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Schedule</p>
+              <h2>Tee Times</h2>
+            </div>
+            <div class="toolbar">
+              <label class="field compact">
+                <span>Event</span>
+                <select id="teeEventSelect"></select>
+              </label>
+            </div>
+          </div>
+
+          <form class="inline-form" id="addEventForm">
+            <label class="field">
+              <span>Title</span>
+              <input id="newEventTitle" placeholder="AUG 24 (MON.) - BOSCOBEL">
+            </label>
+            <label class="field small-field">
+              <span>Date</span>
+              <input id="newEventDate" type="date">
+            </label>
+            <label class="field small-field">
+              <span>Course</span>
+              <input id="newEventCourse" placeholder="Course">
+            </label>
+            <button class="primary-button" type="submit">Add Event</button>
+          </form>
+
+          <div id="teeEventMeta" class="event-meta"></div>
+          <div id="teeSlots" class="tee-slot-grid"></div>
+          <div class="form-actions">
+            <label class="field small-field">
+              <span>Time</span>
+              <input id="newSlotTime" type="time" value="17:30">
+            </label>
+            <button class="ghost-button" id="addSlotButton" type="button">Add Slot</button>
+            <button class="ghost-button danger" id="removeEventButton" type="button">Remove Event</button>
+          </div>
+        </section>
+
+        <section class="view" id="data" aria-label="Data">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">League File</p>
+              <h2>Data</h2>
+            </div>
+          </div>
+          <div class="data-actions">
+            <button class="primary-button" id="exportData" type="button">Download Backup</button>
+            <button class="ghost-button" id="exportExcel" type="button">Export Excel</button>
+            <button class="ghost-button" id="importData" type="button">Load Backup</button>
+            <button class="ghost-button danger" id="resetData" type="button">Reset to Workbook</button>
+            <input id="importInput" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="source-card access-card">
+            <p class="eyebrow">Access</p>
+            <label class="field">
+              <span>Admin Emails</span>
+              <textarea id="adminEmailsInput" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span>Invite List</span>
+              <textarea id="inviteEmailsInput" rows="3"></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="ghost-button" id="saveAccessButton" type="button">Save Access</button>
+            </div>
+          </div>
+          <div class="source-card">
+            <p class="eyebrow">Seed Workbook</p>
+            <p id="sourceWorkbook"></p>
+            <p id="dataSummary"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="data/league-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
